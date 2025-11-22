@@ -1,0 +1,27 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 25px;
+  background: #222;
+  color: white;
+  position: sticky;
+  top: 0;
+  animation: fadeDown 0.8s ease-out;
+}
+
+.links a {
+  color: white;
+  margin-left: 15px;
+  text-decoration: none;
+  transition: 0.3s;
+  font-size: 12px;
+}
+
+.links a:hover {
+  color: #00aaff;
+}
+
+@keyframes fadeDown {
+  from { transform: translateY(-30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}

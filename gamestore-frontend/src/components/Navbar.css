@@ -1,27 +1,167 @@
+/* =========================================
+   NAVBAR GENERAL
+========================================= */
 .navbar {
+  background: #111827; /* Azul oscuro casi negro */
+  color: #f9fafb;
+  position: fixed; /* Cambiado a fixed para que siempre esté visible */
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
+  height: 60px; /* Altura fija y más compacta */
+  display: flex;
+  align-items: center;
+}
+
+.navbar-container {
   display: flex;
   justify-content: space-between;
-  padding: 15px 25px;
-  background: #222;
-  color: white;
-  position: sticky;
-  top: 0;
-  animation: fadeDown 0.8s ease-out;
+  align-items: center;
+  width: 100%;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 20px;
 }
 
-.links a {
-  color: white;
-  margin-left: 15px;
+/* =========================================
+   LOGO
+========================================= */
+.navbar-logo h1 {
+  font-size: 1.25rem; /* Tamaño de fuente más pequeño */
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+/* =========================================
+   MENÚ DE NAVEGACIÓN
+========================================= */
+.nav-menu .nav-items {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 15px;
+}
+
+.nav-link,
+.nav-item > span {
+  color: #d1d5db;
   text-decoration: none;
-  transition: 0.3s;
-  font-size: 12px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.9rem; /* Texto más pequeño */
+  font-weight: 500;
+  transition: color 0.2s ease, background-color 0.2s ease;
+  cursor: pointer;
 }
 
-.links a:hover {
-  color: #00aaff;
+.nav-link:hover,
+.nav-item:hover > span {
+  background-color: #374151;
+  color: #ffffff;
 }
 
-@keyframes fadeDown {
-  from { transform: translateY(-30px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
+/* =========================================
+   MENÚ DESPLEGABLE (DROPDOWN)
+========================================= */
+.nav-item {
+  position: relative;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #1f2937;
+  border-radius: 8px;
+  padding: 10px 0;
+  list-style: none;
+  min-width: 240px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+  border: 1px solid #374151;
+
+  /* Ocultar por defecto y preparar para la animación */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+  pointer-events: none; /* Evita que interactúe cuando está oculto */
+}
+
+/* Mostrar el menú al pasar el cursor sobre el elemento padre .nav-item */
+.nav-item:hover .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto; /* Permite la interacción cuando es visible */
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 10px 16px;
+  color: #d1d5db;
+  text-decoration: none;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.dropdown-menu a:hover {
+  background-color: #4b5563;
+  color: #ffffff;
+}
+
+/* =========================================
+   ICONOS Y BÚSQUEDA
+========================================= */
+.navbar-icons {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  background: #374151;
+  border-radius: 6px;
+  padding: 2px;
+}
+
+.search-bar input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #f9fafb;
+  padding: 6px 10px;
+  font-size: 0.85rem;
+}
+
+.search-bar input::placeholder {
+  color: #9ca3af;
+}
+
+.search-button {
+  background: #4f46e5;
+  border: none;
+  color: white;
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-icon {
+  color: #d1d5db;
+  font-size: 1.2rem;
+  transition: color 0.2s ease;
+}
+
+.nav-icon:hover {
+  color: #ffffff;
 }

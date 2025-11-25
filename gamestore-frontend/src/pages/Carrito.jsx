@@ -1,35 +1,90 @@
-import { useUser } from "../contexts/UserContext"
+import { useCarrito } from "../contexts/ContextoCarrito.jsx";
+import { Link, useNavigate } from "react-router-dom";
+import { FaTrash } from "react-icons/fa";
+import "../styles/Carrito.css";
 
-export default function Carrito() {
-  const { cart, removeFromCart, updateQuantity, getTotalPrice } = useUser()
+const formatCLP = (value) => {
+  const number = Number(value);
+  if (isNaN(number)) {
+    return "$0 CLP";
+  }
+  return new Intl.NumberFormat("es-CL", {
+    style: "currency",
+    currency: "CLP",
+  }).format(number);
+};
+
+function Carrito() {
+  const { itemsCarrito, eliminarDelCarrito, actualizarCantidad, limpiarCarrito } = useCarrito();
+  const navigate = useNavigate();
+
+  const calcularTotal = () => {
+    return itemsCarrito.reduce(
+      (total, item) => total + item.precio * item.cantidad,
+      0
+    );
+  };
+
+  const handleCheckout = () => {
+    // Aquí podrías añadir una lógica para verificar si el usuario está logueado
+    navigate("/checkout");
+  };
 
   return (
-    <div style={{ padding: "20px" }}>
-      <h1>Carrito de Compras</h1>
-      {cart.length === 0 ? (
-        <p>Tu carrito está vacío.</p>
+    <div className="carrito-container">
+      <h1 className="carrito-titulo">Tu Carrito de Compras</h1>
+      {itemsCarrito.length === 0 ? (
+        <div className="carrito-vacio">
+          <p>Tu carrito está vacío.</p>
+          <Link to="/juegos" className="btn btn-primary">
+            Explorar Juegos
+          </Link>
+        </div>
       ) : (
-        <div>
-          {cart.map((item) => (
-            <div key={item.id} style={{ border: "1px solid #ccc", padding: "10px", margin: "10px 0", display: "flex", alignItems: "center" }}>
-              <img src={item.imagenUrl} alt={item.nombre} style={{ width: "100px", height: "100px", objectFit: "cover", marginRight: "20px" }} />
-              <div style={{ flex: 1 }}>
-                <h3>{item.nombre}</h3>
-                <p>${item.precio}</p>
-                <div>
-                  <button onClick={() => updateQuantity(item.id, item.quantity - 1)}>-</button>
-                  <span style={{ margin: "0 10px" }}>Cantidad: {item.quantity}</span>
-                  <button onClick={() => updateQuantity(item.id, item.quantity + 1)}>+</button>
-                  <button onClick={() => removeFromCart(item.id)} style={{ marginLeft: "20px", color: "red" }}>Eliminar</button>
+        <div className="carrito-contenido">
+          <div className="carrito-items">
+            {itemsCarrito.map((item) => (
+              <div key={item.id} className="carrito-item">
+                <img src={item.imagen} alt={item.nombre} className="item-imagen" />
+                <div className="item-detalles">
+                  <h3 className="item-nombre">{item.nombre}</h3>
+                  <p className="item-precio">{formatCLP(item.precio)}</p>
                 </div>
+                <div className="item-cantidad">
+                  <button onClick={() => actualizarCantidad(item.id, item.cantidad - 1)}>-</button>
+                  <span>{item.cantidad}</span>
+                  <button onClick={() => actualizarCantidad(item.id, item.cantidad + 1)}>+</button>
+                </div>
+                <div className="item-subtotal">
+                  <p>{formatCLP(item.precio * item.cantidad)}</p>
+                </div>
+                <button onClick={() => eliminarDelCarrito(item.id)} className="item-eliminar">
+                  <FaTrash />
+                </button>
               </div>
+            ))}
+          </div>
+
+          <div className="carrito-resumen">
+            <h2 className="resumen-titulo">Resumen del Pedido</h2>
+            <div className="resumen-total">
+              <span>Total</span>
+              <span>{formatCLP(calcularTotal())}</span>
             </div>
-          ))}
-          <div style={{ marginTop: "20px", fontSize: "1.2em", fontWeight: "bold" }}>
-            Total: ${getTotalPrice().toFixed(2)}
+            <button onClick={handleCheckout} className="btn btn-success btn-block">
+              Ir a Pagar
+            </button>
+            <button onClick={limpiarCarrito} className="btn btn-danger btn-block">
+              Vaciar Carrito
+            </button>
+            <Link to="/juegos" className="btn btn-secondary btn-block">
+              Seguir Comprando
+            </Link>
           </div>
         </div>
       )}
     </div>
-  )
+  );
 }
+
+export default Carrito;

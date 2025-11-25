@@ -23,7 +23,7 @@ public class CompraController {
     @PostMapping("/")
     public String registrarCompra(@RequestBody CompraModel compra) {
         compraService.guardarCompra(compra);
-        return "Compra realizada exitosamente 🛒🔥";
+        return "Compra realizada exitosamente ";
     }
 
     @GetMapping("/{id}")

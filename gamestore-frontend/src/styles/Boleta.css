@@ -1,0 +1,132 @@
+.boleta-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  z-index: 1000;
+}
+
+.boleta-contenido {
+  background-color: #1e1e1e;
+  color: #e0e0e0;
+  padding: 2.5rem;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 800px;
+  border: 1px solid #444;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.boleta-header {
+  text-align: center;
+  border-bottom: 1px solid #444;
+  padding-bottom: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.boleta-header h2 {
+  color: #4ade80;
+  margin: 0;
+}
+
+.boleta-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 2rem;
+  font-size: 0.9rem;
+}
+
+.boleta-info strong {
+  color: #a0a0a0;
+}
+
+.boleta-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 2rem;
+}
+
+.boleta-tabla th, .boleta-tabla td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid #333;
+}
+
+.boleta-tabla th {
+  background-color: #2a2a2a;
+  font-weight: 600;
+}
+
+.boleta-tabla td:last-child, .boleta-tabla th:last-child {
+  text-align: right;
+}
+
+.boleta-totales {
+  width: 50%;
+  margin-left: auto;
+  margin-bottom: 2rem;
+}
+
+.linea-total {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+}
+
+.gran-total {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #4ade80;
+  border-top: 2px solid #444;
+  margin-top: 0.5rem;
+  padding-top: 0.75rem;
+}
+
+.boleta-acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #444;
+}
+
+.boleta-footer {
+  text-align: center;
+  margin-top: 2rem;
+  font-size: 0.8rem;
+  color: #777;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .boleta-overlay, .boleta-overlay * {
+    visibility: visible;
+  }
+  .boleta-overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    background-color: white;
+    color: black;
+  }
+  .boleta-contenido {
+    box-shadow: none;
+    border: none;
+    color: black;
+  }
+  .boleta-header h2, .gran-total {
+    color: #000 !important;
+  }
+  .boleta-acciones {
+    display: none;
+  }
+}

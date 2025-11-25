@@ -1,0 +1,18 @@
+.proximamente-mensaje {
+  text-align: center;
+  padding: 80px 20px;
+  color: #ccc;
+  background-color: #1a1a1a;
+  border-radius: 8px;
+  margin: 20px;
+}
+
+.proximamente-mensaje h1 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.proximamente-mensaje p {
+  font-size: 1.2rem;
+}

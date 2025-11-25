@@ -1,124 +1,116 @@
-.detalle-container {
+/* =========================================================
+   SECCIÓN PRINCIPAL
+========================================================= */
+.detalle-juego {
   min-height: 100vh;
-  background: linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 50%, #16213e 100%);
-  padding: 40px 20px;
-  color: white;
+  padding: 120px 20px 60px;
+  box-sizing: border-box;
+
   display: flex;
-  justify-content: center;
-  align-items: flex-start;
-}
-
-.btn-volver {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: white;
-  padding: 12px 24px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 16px;
-  font-weight: 500;
-  transition: all 0.3s ease;
-  margin-bottom: 30px;
-}
-
-.btn-volver:hover {
-  background: rgba(255, 255, 255, 0.2);
-  transform: translateX(-4px);
-}
-
-.detalle-loading,
-.detalle-error {
-  text-align: center;
-  padding: 60px 20px;
-  font-size: 20px;
-  color: #b8b8d1;
-}
-
-.detalle-content {
-  max-width: 1200px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  flex-direction: column;
+  align-items: center;
   gap: 40px;
-  align-items: start;
+
+  color: #ffffff;
+  background: linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 50%, #16213e 100%);
 }
 
-.detalle-image {
-  position: relative;
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+/* =========================================================
+   CABECERA (IMAGEN + INFORMACIÓN)
+========================================================= */
+.detalle-header {
+  width: 100%;
+  max-width: 1100px;
+
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 50px;
+  align-items: center;
 }
 
-.detalle-image img {
-  max-width: 300px;
+/* =========================================================
+   IMAGEN DEL JUEGO
+========================================================= */
+.detalle-imagen {
+  width: 100%;
   height: auto;
   display: block;
-  margin: 0 auto;
+
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  object-fit: cover;
 }
 
-.detalle-badge {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  background: rgba(255, 0, 0, 0.9);
-  color: white;
-  padding: 10px 20px;
-  border-radius: 8px;
-  font-weight: bold;
-  font-size: 18px;
-}
-
+/* =========================================================
+   INFORMACIÓN PRINCIPAL
+========================================================= */
 .detalle-info h1 {
-  color: #00d4ff;
-  font-size: 48px;
-  margin: 0 0 20px 0;
+  font-size: 38px;
   font-weight: 700;
-  text-align: center;
-  text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
-}
+  margin-bottom: 16px;
 
-.detalle-rating {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  background: rgba(138, 43, 226, 0.2);
-  padding: 12px 20px;
-  border-radius: 8px;
-  margin-bottom: 24px;
-}
-
-.rating-score {
-  color: #00ff88;
-  font-size: 32px;
-  font-weight: bold;
-}
-
-.rating-text {
-  color: #b8b8d1;
-  font-size: 14px;
+  color: #00d4ff;
+  text-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
 }
 
 .detalle-descripcion {
-  color: #b8b8d1;
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.7;
   margin-bottom: 24px;
-  text-align: center;
+  color: #b8b8d1;
 }
 
+.detalle-precio {
+  font-size: 36px;
+  font-weight: bold;
+  margin-bottom: 24px;
+  color: #00ff88;
+}
+
+/* =========================================================
+   BOTÓN – AGREGAR AL CARRITO
+========================================================= */
+.btn-agregar-carrito {
+  padding: 15px 30px;
+  border-radius: 8px;
+  border: none;
+
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+
+  color: #ffffff;
+  background: linear-gradient(135deg, #00d4ff 0%, #7b2ff7 100%);
+  transition: all 0.3s ease;
+}
+
+.btn-agregar-carrito:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 212, 255, 0.3);
+}
+
+/* =========================================================
+   ESPECIFICACIONES DETALLADAS
+========================================================= */
 .detalle-specs {
-  background: rgba(255, 255, 255, 0.05);
+  width: 100%;
+  max-width: 1100px;
+
+  padding: 30px;
   border-radius: 12px;
-  padding: 24px;
-  margin-bottom: 32px;
-  text-align: center;
+
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .spec-item {
   display: flex;
   justify-content: space-between;
-  padding: 8px 0;
+  align-items: center;
+
+  padding: 12px 0;
+  font-size: 16px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
@@ -126,58 +118,65 @@
   border-bottom: none;
 }
 
-.spec-label {
-  color: #888;
-  font-weight: 500;
-}
-
-.spec-value {
-  color: #00d4ff;
-  font-weight: 600;
-}
-
-.detalle-actions {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-}
-
-.detalle-precio {
-  color: #00ff88;
-  font-size: 48px;
+.spec-item span:first-child {
   font-weight: bold;
+  color: #ffffff;
 }
 
-.btn-agregar-carrito {
-  background: linear-gradient(135deg, #00d4ff 0%, #7b2ff7 100%);
-  color: white;
-  border: none;
-  padding: 16px 28px;
-  border-radius: 8px;
-  font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  margin: 16px auto 0;
-  display: block;
-  width: fit-content;
+.spec-item span:last-child {
+  color: #b8b8d1;
+  text-align: right;
 }
 
-.btn-agregar-carrito:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0, 212, 255, 0.4);
+/* -- Items extensos como requisitos o detalles -- */
+.spec-item.spec-item-block {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
 }
 
-@media (max-width: 968px) {
-  .detalle-content {
+.spec-item.spec-item-block p {
+  width: 100%;
+  margin: 0;
+
+  font-size: 15px;
+  line-height: 1.6;
+  color: #b8b8d1;
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN
+========================================================= */
+@media (max-width: 900px) {
+  .detalle-header {
     grid-template-columns: 1fr;
+    gap: 30px;
+    text-align: center;
+  }
+
+  .detalle-imagen {
+    max-width: 300px;
+    margin: 0 auto;
   }
 
   .detalle-info h1 {
     font-size: 32px;
   }
 
-  .detalle-precio {
-    font-size: 36px;
+  .btn-agregar-carrito {
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+  }
+
+  .spec-item {
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    text-align: center;
+  }
+
+  .spec-item span:last-child {
+    text-align: center;
   }
 }

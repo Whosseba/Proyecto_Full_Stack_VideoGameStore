@@ -1,272 +1,151 @@
-"use client"
+import { useState, useEffect } from "react";
+import { useUser } from "../contexts/UserContext";
+import { useNavigate } from "react-router-dom";
+import "../styles/Perfil.css";
 
-import { useState } from "react"
-import { useUser } from "../contexts/UserContext"
-import "../styles/Perfil.css"
+function Perfil() {
+  const { usuario, actualizarPerfil, logout, isAdmin } = useUser();
+  const navigate = useNavigate();
+  const [editando, setEditando] = useState(false);
+  const [formData, setFormData] = useState({
+    nombre: "",
+    email: "",
+    foto: "",
+    telefono: "",
+    rut: "",
+  });
 
-export default function Perfil() {
-  const { user, setUser } = useUser()
-  const [isEditing, setIsEditing] = useState(false)
-  const [formData, setFormData] = useState(
-    user || {
-      nombre: "",
-      email: "",
-      telefono: "",
-      direccion: "",
-      ciudad: "",
-      codigoPostal: "",
-      foto: null,
-    },
-  )
+  useEffect(() => {
+    if (!usuario) {
+      navigate("/login");
+    } else {
+      setFormData({
+        nombre: usuario.nombre || "",
+        email: usuario.email || "",
+        foto: usuario.foto || "",
+        telefono: usuario.telefono || "",
+        rut: usuario.rut || "",
+      });
+    }
+  }, [usuario, navigate]);
+
+  if (!usuario) {
+    return (
+      <div className="perfil-pagina-vacia">
+        <p>Cargando perfil...</p>
+      </div>
+    );
+  }
 
   const handleChange = (e) => {
-    const { name, value } = e.target
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }))
-  }
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
 
-  const handleImageUpload = (e) => {
-    const file = e.target.files[0]
+  const handleFotoChange = (e) => {
+    const file = e.target.files[0];
     if (file) {
-      const reader = new FileReader()
+      const reader = new FileReader();
       reader.onloadend = () => {
-        setFormData((prev) => ({
-          ...prev,
-          foto: reader.result,
-        }))
-      }
-      reader.readAsDataURL(file)
+        setFormData((prev) => ({ ...prev, foto: reader.result }));
+        // Opcional: guardar inmediatamente la foto
+        actualizarPerfil({ ...formData, foto: reader.result });
+      };
+      reader.readAsDataURL(file);
     }
-  }
+  };
 
-  const handleSave = (e) => {
-    e.preventDefault()
-    setUser(formData)
-    setIsEditing(false)
-  }
+  const handleGuardar = (e) => {
+    e.preventDefault();
+    actualizarPerfil(formData);
+    setEditando(false);
+  };
 
-  const handleEdit = () => {
-    setFormData(
-      user || {
-        nombre: "",
-        email: "",
-        telefono: "",
-        direccion: "",
-        ciudad: "",
-        codigoPostal: "",
-        foto: null,
-      },
-    )
-    setIsEditing(true)
-  }
-
-  if (!user && !isEditing) {
-    return (
-      <div className="perfil-container">
-        <div className="perfil-empty">
-          <div className="empty-icon">👤</div>
-          <h1>Mi Perfil</h1>
-          <p>No hay datos de perfil guardados.</p>
-          <button onClick={handleEdit} className="btn-primary">
-            Completar Perfil
-          </button>
-        </div>
-      </div>
-    )
-  }
+  const handleLogout = () => {
+    logout();
+    navigate("/login");
+  };
 
   return (
-    <div className="perfil-container">
-      {!isEditing ? (
-        <div className="perfil-view animate-in">
-          <div className="perfil-header-with-image">
-            <div className="profile-image-section">
-              {user?.foto ? (
-                <img src={user.foto || "/placeholder.svg"} alt="Foto de perfil" className="profile-image" />
-              ) : (
-                <div className="profile-image-empty">👤</div>
-              )}
-            </div>
-            <div className="header-content">
-              <h1>{user?.nombre || "Mi Perfil"}</h1>
-              <p className="header-subtitle">Información de tu cuenta</p>
-            </div>
-            <button onClick={handleEdit} className="btn-primary">
-              Editar Perfil
-            </button>
-          </div>
-
-          <div className="perfil-data">
-            <div className="perfil-section animate-slide">
-              <div className="section-header">
-                <h2>Información Personal</h2>
-                <div className="section-line"></div>
-              </div>
-              <div className="info-grid">
-                <div className="info-item">
-                  <label>Nombre</label>
-                  <p>{user?.nombre || "No completado"}</p>
-                </div>
-                <div className="info-item">
-                  <label>Email</label>
-                  <p>{user?.email || "No completado"}</p>
-                </div>
-                <div className="info-item">
-                  <label>Teléfono</label>
-                  <p>{user?.telefono || "No completado"}</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="perfil-section animate-slide" style={{ animationDelay: "0.1s" }}>
-              <div className="section-header">
-                <h2>Dirección</h2>
-                <div className="section-line"></div>
-              </div>
-              <div className="info-grid">
-                <div className="info-item full-width">
-                  <label>Dirección</label>
-                  <p>{user?.direccion || "No completado"}</p>
-                </div>
-                <div className="info-item">
-                  <label>Ciudad</label>
-                  <p>{user?.ciudad || "No completado"}</p>
-                </div>
-                <div className="info-item">
-                  <label>Código Postal</label>
-                  <p>{user?.codigoPostal || "No completado"}</p>
-                </div>
-              </div>
-            </div>
-          </div>
+    <div className="perfil-pagina">
+      {/* Columna Izquierda */}
+      <aside className="perfil-sidebar">
+        <div className="perfil-avatar">
+          <img src={formData.foto || "/avatar-default.png"} alt="Foto de perfil" />
+          <label htmlFor="foto-upload" className="avatar-editar-overlay">
+            <span>Cambiar Foto</span>
+          </label>
+          <input id="foto-upload" type="file" accept="image/*" onChange={handleFotoChange} />
         </div>
-      ) : (
-        <div className="perfil-edit animate-in">
-          <div className="edit-header">
-            <h1>Editar Perfil</h1>
-            <p className="edit-subtitle">Actualiza tu información personal</p>
-          </div>
-          <form onSubmit={handleSave}>
-            <div className="form-section animate-slide">
-              <div className="section-header">
-                <h2>Foto de Perfil</h2>
-                <div className="section-line"></div>
-              </div>
-              <div className="image-upload-container">
-                <div className="image-preview">
-                  {formData.foto ? (
-                    <img src={formData.foto || "/placeholder.svg"} alt="Preview" className="profile-image-edit" />
-                  ) : (
-                    <div className="image-placeholder">📸</div>
-                  )}
-                </div>
-                <div className="upload-input-wrapper">
-                  <input type="file" id="foto" accept="image/*" onChange={handleImageUpload} className="file-input" />
-                  <label htmlFor="foto" className="upload-label">
-                    Seleccionar Foto
-                  </label>
-                  <p className="upload-hint">PNG, JPG o GIF (máx. 5MB)</p>
-                </div>
-              </div>
-            </div>
+        <div className="sidebar-info">
+          <h2>{formData.nombre}</h2>
+          <p>{formData.email}</p>
+          <span className="perfil-rol">{usuario.rol}</span>
+        </div>
+        <div className="sidebar-acciones">
+          {isAdmin && <button className="btn btn-admin" onClick={() => navigate("/admin")}>Panel Admin</button>}
+          <button className="btn btn-logout" onClick={handleLogout}>Cerrar Sesión</button>
+        </div>
+      </aside>
 
-            <div className="form-section animate-slide" style={{ animationDelay: "0.1s" }}>
-              <div className="section-header">
-                <h2>Información Personal</h2>
-                <div className="section-line"></div>
-              </div>
-              <div className="form-group">
+      {/* Contenido Principal Derecho */}
+      <main className="perfil-contenido">
+        <div className="contenido-header">
+          <h1>Configuración del Perfil</h1>
+          {!editando ? (
+            <button className="btn btn-primario" onClick={() => setEditando(true)}>Editar Perfil</button>
+          ) : (
+            <button className="btn btn-secundario" onClick={() => setEditando(false)}>Cancelar</button>
+          )}
+        </div>
+
+        {editando ? (
+          <form onSubmit={handleGuardar} className="perfil-formulario">
+            <div className="form-grid">
+              <div className="grupo-formulario">
                 <label htmlFor="nombre">Nombre Completo</label>
-                <input
-                  type="text"
-                  id="nombre"
-                  name="nombre"
-                  value={formData.nombre}
-                  onChange={handleChange}
-                  placeholder="Tu nombre completo"
-                />
+                <input id="nombre" name="nombre" value={formData.nombre} onChange={handleChange} />
               </div>
-
-              <div className="form-group">
+              <div className="grupo-formulario">
                 <label htmlFor="email">Email</label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  placeholder="tu@email.com"
-                />
+                <input id="email" name="email" value={formData.email} disabled />
               </div>
-
-              <div className="form-group">
+              <div className="grupo-formulario">
                 <label htmlFor="telefono">Teléfono</label>
-                <input
-                  type="tel"
-                  id="telefono"
-                  name="telefono"
-                  value={formData.telefono}
-                  onChange={handleChange}
-                  placeholder="+1 (555) 123-4567"
-                />
+                <input id="telefono" name="telefono" value={formData.telefono} onChange={handleChange} placeholder="Añadir teléfono" />
+              </div>
+              <div className="grupo-formulario">
+                <label htmlFor="rut">RUT</label>
+                <input id="rut" name="rut" value={formData.rut} onChange={handleChange} placeholder="Añadir RUT" />
               </div>
             </div>
-
-            <div className="form-section animate-slide" style={{ animationDelay: "0.2s" }}>
-              <div className="section-header">
-                <h2>Dirección</h2>
-                <div className="section-line"></div>
-              </div>
-              <div className="form-group full-width">
-                <label htmlFor="direccion">Dirección</label>
-                <input
-                  type="text"
-                  id="direccion"
-                  name="direccion"
-                  value={formData.direccion}
-                  onChange={handleChange}
-                  placeholder="Calle y número"
-                />
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="ciudad">Ciudad</label>
-                <input
-                  type="text"
-                  id="ciudad"
-                  name="ciudad"
-                  value={formData.ciudad}
-                  onChange={handleChange}
-                  placeholder="Tu ciudad"
-                />
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="codigoPostal">Código Postal</label>
-                <input
-                  type="text"
-                  id="codigoPostal"
-                  name="codigoPostal"
-                  value={formData.codigoPostal}
-                  onChange={handleChange}
-                  placeholder="12345"
-                />
-              </div>
-            </div>
-
-            <div className="form-actions">
-              <button type="submit" className="btn-primary">
-                Guardar Cambios
-              </button>
-              <button type="button" onClick={() => setIsEditing(false)} className="btn-secondary">
-                Cancelar
-              </button>
+            <div className="formulario-acciones">
+              <button type="submit" className="btn btn-primario">Guardar Cambios</button>
             </div>
           </form>
-        </div>
-      )}
+        ) : (
+          <div className="perfil-vista-datos">
+            <div className="dato-item">
+              <label>Nombre Completo</label>
+              <p>{usuario.nombre}</p>
+            </div>
+            <div className="dato-item">
+              <label>Email</label>
+              <p>{usuario.email}</p>
+            </div>
+            <div className="dato-item">
+              <label>Teléfono</label>
+              <p>{usuario.telefono || "No especificado"}</p>
+            </div>
+            <div className="dato-item">
+              <label>RUT</label>
+              <p>{usuario.rut || "No especificado"}</p>
+            </div>
+          </div>
+        )}
+      </main>
     </div>
-  )
+  );
 }
+
+export default Perfil;

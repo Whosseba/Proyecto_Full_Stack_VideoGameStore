@@ -1,43 +1,61 @@
-import { useEffect, useState } from "react"
-import { Link } from "react-router-dom"
-import { API } from "../services/api"
-import "../styles/Home.css"
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import "../styles/Home.css";
+import "../styles/Ofertas.css";
+import gamesDataPlaystation from "../data/gamesDataPlaystation.js";
+import gamesDataNuevosJuegos from "../data/gamesDataNuevosJuegos.js";
+import GameCard from "../components/GameCard.jsx";
 
-export default function Home() {
-  const [featuredGames, setFeaturedGames] = useState([])
-  const [loading, setLoading] = useState(true)
+function Home() {
+  const [upcomingGames, setUpcomingGames] = useState([]);
+  const [offerGames, setOfferGames] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    API.get("/videojuegos/")
-      .then((res) => {
-        setFeaturedGames(res.data.slice(0, 6))
-        setLoading(false)
-      })
-      .catch(() => {
-        console.log("Error al cargar videojuegos")
-        setLoading(false)
-      })
-  }, [])
+    setUpcomingGames(gamesDataNuevosJuegos || []);
+    
+    const offers = (gamesDataPlaystation || []).filter(
+      (game) => game.id === 1 || game.id === 2
+    );
+    setOfferGames(offers);
+    setLoading(false);
+  }, []);
 
   return (
     <div className="home-container">
       <section className="hero-section">
         <div className="hero-content">
           <h1 className="hero-title">GAME STORE</h1>
-          <p className="hero-subtitle">Descubre los mejores videojuegos del momento</p>
-
+          <p className="hero-subtitle">
+            Descubre los mejores videojuegos del momento
+          </p>
           <Link to="/juegos" className="cta-button">
             Explorar Tienda
             <span className="arrow">→</span>
           </Link>
-
         </div>
         <div className="hero-glow"></div>
       </section>
 
+      <section className="offers-section">
+        <div className="section-header">
+          <h2>Ofertas Especiales</h2>
+          <div className="header-line"></div>
+        </div>
+        <div className="offers-grid">
+          {loading ? (
+            <div>Cargando...</div>
+          ) : (
+            offerGames.map((game) => (
+              <GameCard game={game} key={game.id} />
+            ))
+          )}
+        </div>
+      </section>
+
       <section className="featured-section">
         <div className="section-header">
-          <h2>Juegos Destacados</h2>
+          <h2>Próximas Incorporaciones</h2>
           <div className="header-line"></div>
         </div>
 
@@ -45,21 +63,8 @@ export default function Home() {
           <div className="loading">Cargando juegos...</div>
         ) : (
           <div className="games-grid">
-            {featuredGames.map((game) => (
-              <Link to={`/juego/${game.id}`} key={game.id} className="game-featured-card">
-                <div className="card-image-wrapper">
-                  <img src={game.imagenUrl || "/placeholder.svg?height=200&width=300"} alt={game.nombre} />
-                  <div className="card-overlay"></div>
-                </div>
-                <div className="card-content">
-                  <h3>{game.nombre}</h3>
-                  <p className="card-desc">{game.descripcion?.substring(0, 50)}...</p>
-                  <div className="card-footer">
-                    <span className="price">${game.precio || "19.99"}</span>
-                    <button className="add-cart">Comprar</button>
-                  </div>
-                </div>
-              </Link>
+            {upcomingGames.map((game) => (
+              <GameCard game={game} key={game.id} />
             ))}
           </div>
         )}
@@ -94,5 +99,7 @@ export default function Home() {
         </div>
       </section>
     </div>
-  )
+  );
 }
+
+export default Home;
